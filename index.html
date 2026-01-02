@@ -192,46 +192,79 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     © 2025 • Find Your Binge Watch • Made for movie lovers 🍿
   </footer>
  
-  <script>
-    const movies = [
-      { title: 'Stranger Things', genre: 'Sci-Fi' },
-      { title: 'Karthikeya', genre: 'Thriller' },
-      { title: 'Friends', genre: 'Comedy' },
-      { title: 'The Vampire Dairies', genre: 'Drama' },
-      { title: 'Salaar', genre: 'Action' },
-      { title: 'Dear Comrade', genre: 'Romance' }
-    ];
- 
-    const grid = document.getElementById('movieGrid');
-    const searchInput = document.getElementById('searchInput');
- 
-    function displayMovies(list) {
-      grid.innerHTML = '';
-      list.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `<h3>${item.title}</h3><span>${item.genre}</span>`;
-        grid.appendChild(card);
-      });
-    }
- 
-    function filterGenre(genre) {
-      if (genre === 'All') {
-        displayMovies(movies);
-      } else {
-        displayMovies(movies.filter(m => m.genre === genre));
-      }
-    }
- 
-    searchInput.addEventListener('input', e => {
-      const value = e.target.value.toLowerCase();
-      displayMovies(movies.filter(m => m.genre.toLowerCase().includes(value)));
+<script>
+  const movies = [
+    { title: 'Stranger Things', genre: 'Sci-Fi' },
+    { title: 'Karthikeya', genre: 'Thriller' },
+    { title: 'Friends', genre: 'Comedy' },
+    { title: 'The Vampire Dairies', genre: 'Drama' },
+    { title: 'Salaar', genre: 'Action' },
+    { title: 'Dear Comrade', genre: 'Romance' }
+  ];
+
+  const grid = document.getElementById('movieGrid');
+  const searchInput = document.getElementById('searchInput');
+
+  function displayMovies(list) {
+    grid.innerHTML = '';
+    list.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<h3>${item.title}</h3><span>${item.genre}</span>`;
+      grid.appendChild(card);
     });
- 
-    displayMovies(movies);
-  </script>
+  }
+
+  function filterGenre(genre) {
+    if (genre === 'All') {
+      displayMovies(movies);
+    } else {
+      displayMovies(movies.filter(m => m.genre === genre));
+    }
+
+    // GA event tracking
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'genre_filter',
+      genre: genre
+    });
+  }
+
+  searchInput.addEventListener('input', e => {
+    const value = e.target.value.toLowerCase();
+    displayMovies(movies.filter(m => m.genre.toLowerCase().includes(value)));
+
+    // GA event tracking
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'search',
+      search_term: value
+    });
+  });
+
+  // Track form submission
+  const form = document.querySelector('.form-section form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'form_submission',
+      movie_name: form.querySelector('input[type="text"]').value,
+      genre: form.querySelector('select').value,
+      description: form.querySelector('textarea').value,
+      trailer_link: form.querySelector('input[type="url"]').value
+    });
+
+    alert('Form submitted and event pushed to dataLayer!');
+  });
+
+  displayMovies(movies);
+</script>
+
 </body>
 
 </html>
+
 
 
